@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #04140d;
+  --color-surface: #0a261a;
+  --color-emerald: #10b981;
+  --color-mint: #34d399;
+  --color-sage: #9fb8ab;
+  --color-line: rgba(52, 211, 153, 0.16);
+  --color-amber: #fbbf24;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgba(52, 211, 153, 0.3);
+  }
+}
+
+@utility glass {
+  border: 1px solid var(--color-line);
+  background: linear-gradient(160deg, rgba(16, 60, 41, 0.62), rgba(10, 38, 26, 0.72));
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+@utility card-hover {
+  transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba(52, 211, 153, 0.38);
+    box-shadow: 0 18px 44px -22px rgba(16, 185, 129, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+}
+
+/* The glow is a separate layer whose opacity changes, so it never repaints the text. */
+@utility cta-glow {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: 0 0 26px 2px rgba(52, 211, 153, 0.5);
+    opacity: 0.55;
+    animation: glow 3.6s ease-in-out infinite;
+  }
+}
+
+/* No rectangle: an ellipse for the overall shape, straight fades for the edges. */
+@utility video-mask {
+  mask-image:
+    radial-gradient(ellipse 60% 66% at 50% 47%, #000 52%, transparent 100%),
+    linear-gradient(90deg, transparent 1%, #000 17%, #000 83%, transparent 99%),
+    linear-gradient(180deg, transparent 1%, #000 15%, #000 80%, transparent 99%);
+  mask-composite: intersect;
+}
+
+@keyframes glow {
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
